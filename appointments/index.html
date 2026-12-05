@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a Session with Cameron · Jam With Cam</title>
+<meta name="description" content="Book a piano session or free intro call with Cameron Clark of Jam With Cam. Times shown in your own time zone.">
+<meta property="og:title" content="Book a Session with Cameron · Jam With Cam">
+<meta property="og:description" content="Pick a time that works for you. Online piano sessions and free intro calls.">
+<meta property="og:image" content="https://7daypiano.com/appointments/img/intro-call.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07449a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =============================================================
+   JWC Appointments — public booking page
+   Brand: dark blue #07449a · navy #003366 · light blue #cee2f3
+   ============================================================= */
+:root{
+  --blue:#07449a; --navy:#003366; --mid:#1a5fa8; --light:#cee2f3; --wash:#eef5fb;
+  --ink:#0c2340; --muted:#5a6b80; --line:#dbe6f1; --white:#fff;
+  --ok:#0b6b3a; --okbg:#e6f5ec; --bad:#b42318; --badbg:#fdecea;
+  --r:18px; --shadow:0 10px 30px rgba(7,68,154,.12); --shadow-sm:0 3px 12px rgba(7,68,154,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--wash);-webkit-font-smoothing:antialiased;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--mid) 100%);padding:44px 20px 92px}
+.hero::after{ /* piano-key motif */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:46px;opacity:.13;
+  background:repeating-linear-gradient(90deg,#fff 0 30px,transparent 30px 32px);
+  -webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)}
+.hero-inner{max-width:980px;margin:0 auto;display:flex;gap:22px;align-items:center}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:4px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.25);background:var(--light)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--light)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:6px 0 8px;letter-spacing:-.01em}
+.hero p{margin:0;color:#e3eef9;max-width:560px}
+
+/* ---------- layout ---------- */
+main{max-width:980px;margin:-62px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.panel{background:var(--white);border-radius:24px;box-shadow:var(--shadow);padding:26px}
+@media(max-width:600px){.panel{padding:18px;border-radius:20px}.hero{padding:30px 18px 84px}.avatar{width:72px;height:72px}}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.demo{background:#fff8e1;color:#7a5a00;border:1px solid #f3dd99;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+
+/* ---------- progress ---------- */
+.steps{display:flex;gap:8px;list-style:none;margin:0 0 22px;padding:0;counter-reset:s}
+.steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);counter-increment:s}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--muted);flex:none;font-size:13px;line-height:1}
+.steps li.on{color:var(--blue)} .steps li.on::before{background:var(--blue);color:#fff}
+.steps li.done::before{content:"✓";background:var(--light);color:var(--blue)}
+.steps li:not(:last-child)::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+@media(max-width:600px){.steps li span{display:none}}
+
+/* ---------- type cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--light)}
+.card:focus-visible{outline:3px solid var(--light)}
+.card .img{aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--mid));position:relative}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--wash);color:var(--blue)}
+.card .img .chip{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;margin:0;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.card .go{font-weight:600;color:var(--blue)}
+.price{font-weight:700;color:var(--ink)}
+.private-tag{background:#f3ecff;color:#5b2bb5}
+
+/* ---------- picked summary ---------- */
+.picked{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;background:var(--wash)}
+.picked img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:var(--light)}
+.picked b{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600}
+.picked .meta{color:var(--muted);font-size:14px}
+.back{all:unset;cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;display:inline-flex;gap:6px;margin-bottom:14px}
+.back:hover{text-decoration:underline}
+
+/* ---------- time zone ---------- */
+.tzrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:16px}
+.tzrow b{color:var(--ink)}
+.tzrow select{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff;max-width:100%}
+.linkbtn{all:unset;cursor:pointer;color:var(--blue);font-weight:600}
+
+/* ---------- calendar + slots ---------- */
+.picker{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:26px;align-items:start}
+@media(max-width:760px){.picker{grid-template-columns:1fr}}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:2px}
+.day{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:15px;color:#a9b6c5;position:relative}
+.day.avail{cursor:pointer;color:var(--blue);background:var(--wash)}
+.day.avail::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.day.avail:hover{background:var(--light)}
+.day.sel{background:var(--blue)!important;color:#fff}
+.day.sel::after{background:#fff}
+.day.today{box-shadow:inset 0 0 0 2px var(--light)}
+.slots-head{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;margin:0 0 10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:12px 8px;border-radius:12px;border:1.5px solid var(--light);color:var(--blue);font-weight:600;transition:background .15s,border-color .15s}
+.slot:hover{border-color:var(--blue);background:var(--wash)}
+.slot.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+.confirm-bar{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--wash)}
+.confirm-bar .when{font-weight:600}
+.confirm-bar .cam{font-size:13px;color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;padding:14px 24px;border-radius:14px;background:var(--blue);color:#fff;transition:filter .15s,transform .1s;text-align:center}
+.btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--light)}
+.btn.danger{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 1.5px #f3c7c3}
+.btn.wide{width:100%}
+
+/* ---------- form ---------- */
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],select.in,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;font-size:16px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(7,68,154,.12)}
+textarea{min-height:84px;resize:vertical}
+.toggle{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--wash);cursor:pointer;font-weight:600}
+.toggle input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.policy{border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-height:190px;overflow:auto;white-space:pre-wrap;font-size:14px;color:var(--muted);background:#fbfdff}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{background:var(--badbg);color:var(--bad);padding:12px 14px;border-radius:12px;font-weight:500}
+.note{font-size:13px;color:var(--muted);text-align:center}
+
+/* ---------- done / manage ---------- */
+.done{text-align:center;padding:16px 4px 6px}
+.tick{width:76px;height:76px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:38px;background:var(--okbg);color:var(--ok);animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.4);opacity:0}80%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.summary{max-width:460px;margin:18px auto;text-align:left;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.summary div:last-child{border-bottom:0}
+.summary span{color:var(--muted)}
+.summary b{text-align:right}
+.status{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.status.Pending{background:#fff4cc;color:#7a5a00}.status.Confirmed{background:var(--okbg);color:var(--ok)}
+.status.Cancelled,.status.Declined{background:#f1f1f1;color:#666}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+
+/* ---------- skeleton ---------- */
+.sk{background:linear-gradient(90deg,#eef3f8 25%,#f7fafd 50%,#eef3f8 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:12px}
+@keyframes sh{to{background-position:-200% 0}}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px}
+footer a{color:var(--muted)}
+.fade{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <!-- PHOTO: square image, at least 400 × 400 px (800 × 800 ideal). Replace img/cameron.jpg -->
+    <img class="avatar" src="img/cameron.jpg" alt="Cameron Clark" width="96" height="96">
+    <div>
+      <div class="eyebrow">Jam With Cam</div>
+      <h1 id="hero-title">Book a time with Cameron</h1>
+      <p>Pick what you'd like to book, choose a time, and you're done. Times are shown in <b>your</b> local time zone.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="demo" id="demo" hidden>👀 <b>Preview mode</b> — this page isn't connected to the booking system yet, so times are made up and nothing is saved.</div>
+
+    <ol class="steps" id="steps">
+      <li class="on"><span>Choose</span></li>
+      <li><span>Pick a time</span></li>
+      <li><span>Your details</span></li>
+    </ol>
+
+    <!-- STEP 1 · TYPE -->
+    <section id="s-type" class="fade">
+      <h2>What would you like to book?</h2>
+      <p class="sub">All sessions are online unless we arrange otherwise.</p>
+      <div class="grid" id="types">
+        <div class="sk" style="height:300px"></div><div class="sk" style="height:300px"></div><div class="sk" style="height:300px"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2 · TIME -->
+    <section id="s-time" hidden>
+      <button class="back" id="back-type">← Back</button>
+      <div class="picked" id="picked"></div>
+      <div class="tzrow">
+        🌎 Times shown in <b id="tz-label">your time zone</b>
+        <button class="linkbtn" id="tz-change" type="button">Change</button>
+        <select id="tz-select" hidden aria-label="Time zone"></select>
+      </div>
+      <div class="picker">
+        <div>
+          <div class="cal-head"><span id="cal-month"></span></div>
+          <div class="cal" id="cal"></div>
+        </div>
+        <div>
+          <h3 class="slots-head" id="slots-head">Choose a day</h3>
+          <div class="slots" id="slots"></div>
+        </div>
+      </div>
+      <div class="confirm-bar" id="confirm-bar" hidden>
+        <div><div class="when" id="sel-when"></div><div class="cam" id="sel-cam"></div></div>
+        <button class="btn" id="to-details">Continue →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 · DETAILS -->
+    <section id="s-details" hidden>
+      <button class="back" id="back-time">← Change time</button>
+      <div class="picked" id="picked2"></div>
+      <form id="form" novalidate>
+        <label class="toggle"><input type="checkbox" id="forChild"> I'm a parent booking for my child</label>
+        <label class="f" id="student-wrap" hidden>Your child's name<input type="text" id="studentName" autocomplete="off" maxlength="100"></label>
+        <label class="f"><span id="name-label">Your name</span><input type="text" id="name" autocomplete="name" required maxlength="100"></label>
+        <div class="row2">
+          <label class="f">Email<input type="email" id="email" autocomplete="email" required maxlength="120"></label>
+          <label class="f">Phone<input type="tel" id="phone" autocomplete="tel" required maxlength="40"></label>
+        </div>
+        <div class="row2">
+          <label class="f"><span id="yp-label">Years playing piano</span>
+            <select class="in" id="yearsPlaying" required>
+              <option value="">Choose…</option><option>None yet</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>6–10 years</option><option>More than 10 years</option>
+            </select></label>
+          <label class="f"><span id="yl-label">Years of formal piano lessons</span>
+            <select class="in" id="yearsLessons" required>
+              <option value="">Choose…</option><option>None</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>6–10 years</option><option>More than 10 years</option>
+            </select></label>
+        </div>
+        <label class="f">Anything you'd like Cameron to know? <small>Optional — songs you love, goals, questions…</small><textarea id="notes" maxlength="1000"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="policy" id="policy"></div>
+        <label class="agree"><input type="checkbox" id="agree"> <span>I've read and agree to the booking policy</span></label>
+        <div class="err" id="form-err" role="alert" hidden></div>
+        <button class="btn wide" id="submit" type="submit">Request this time</button>
+        <p class="note" id="submit-note"></p>
+      </form>
+    </section>
+
+    <!-- DONE -->
+    <section id="s-done" hidden>
+      <div class="done">
+        <div class="tick">✓</div>
+        <h2 id="done-title">Request sent!</h2>
+        <p class="sub" id="done-sub"></p>
+        <div class="summary" id="done-summary"></div>
+        <div class="actions"><a class="btn ghost" href="./">Book something else</a></div>
+      </div>
+    </section>
+
+    <!-- MANAGE -->
+    <section id="s-manage" hidden>
+      <div class="done" id="manage-box"><div class="sk" style="height:220px"></div></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  © <span id="yr"></span> Jam With Cam · <a href="https://7daypiano.com/">7daypiano.com</a> · <a href="https://7daypiano.com/privacy.html">Privacy</a>
+</footer>
+
+<script>
+/* =================================================================
+   ⚙️  CONNECT THIS PAGE TO YOUR GOOGLE APPS SCRIPT
+   Paste your Web App URL between the quotes (it ends in /exec).
+   ================================================================= */
+const API_URL = "https://script.google.com/macros/s/AKfycbwNOZjGA2JaUp4389ax7k8XoYmKEHQyJcHnbBHwEsSS3O8PdUx6JeYg4FLnX6JQFn5l7A/exec";
+
+/* ================================================================= */
+const DEMO = !/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL);
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const state = { info:null, type:null, tz:Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Edmonton',
+  slots:[], tzLabel:'', camTzLabel:'', sameTz:true, day:null, slot:null, manage:null, token:params.get('manage') };
+$('yr').textContent = new Date().getFullYear();
+if (DEMO) $('demo').hidden = false;
+
+/* ---------- API ---------- */
+async function apiGet(q){
+  if (DEMO) return demoGet(q);
+  const r = await fetch(API_URL + '?' + new URLSearchParams(q));
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Something went wrong.'); return j;
+}
+async function apiPost(body){
+  if (DEMO) return demoPost(body);
+  const r = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Something went wrong.'); return j;
+}
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id){
+  ['s-type','s-time','s-details','s-done','s-manage'].forEach(s => $(s).hidden = s !== id);
+  $(id).classList.remove('fade'); void $(id).offsetWidth; $(id).classList.add('fade');
+  const n = {'s-type':0,'s-time':1,'s-details':2,'s-done':3}[id];
+  $('steps').hidden = n === undefined || n === 3;
+  [...$('steps').children].forEach((li,i) => { li.className = i < n ? 'done' : (i === n ? 'on' : ''); });
+  window.scrollTo({ top: Math.max(0, document.querySelector('main').offsetTop - 70), behavior:'smooth' });
+}
+function imgTag(src, alt){
+  return src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : '';
+}
+function pickedHtml(t){
+  const res = state.token && state.manage ? ' · <b style="font-family:Inter;font-size:14px;color:var(--blue)">Rescheduling</b>' : '';
+  return `${t.image ? `<img src="${esc(t.image)}" alt="" onerror="this.style.visibility='hidden'">` : ''}
+    <div><b>${esc(t.name)}</b>${res}<div class="meta">${t.minutes} min · ${t.connection === 'phone' ? 'Phone call' : 'Online'}${t.price ? ' · $' + esc(t.price) + ' USD' : ''}</div></div>`;
+}
+
+/* ---------- STEP 1 : types ---------- */
+async function loadTypes(){
+  try {
+    const info = await apiGet({ api:'types', type: params.get('type') || '' });
+    state.info = info;
+    $('policy').textContent = info.policy || '';
+    $('submit').textContent = info.autoConfirm ? 'Book this time' : 'Request this time';
+    $('submit-note').textContent = info.autoConfirm ? 'You\'ll get a confirmation email right away.' : 'Cameron will confirm by email, usually within a day.';
+    const types = info.types;
+    if (!types.length) { $('types').innerHTML = '<div class="empty">No appointment types are available right now. Please check back soon.</div>'; return; }
+    $('types').innerHTML = types.map(t => `
+      <button class="card" data-id="${esc(t.id)}">
+        <div class="img">${imgTag(t.image, t.name)}<span class="chip">⏱ ${t.minutes} min</span></div>
+        <div class="body">
+          <h3>${esc(t.name)}</h3>
+          <p>${esc(t.description)}</p>
+          <div class="foot">
+            <span>${t.private ? '<span class="chip private-tag">Private link</span>' : (t.price ? '<span class="price">$' + esc(t.price) + ' USD</span>' : '')}</span>
+            <span class="go">Choose →</span>
+          </div>
+        </div>
+      </button>`).join('');
+    $('types').querySelectorAll('.card').forEach(c => c.onclick = () => chooseType(types.find(t => t.id === c.dataset.id)));
+    const pre = params.get('type') && types.find(t => t.id === params.get('type'));
+    if (pre && !state.token) chooseType(pre);
+  } catch (e) {
+    $('types').innerHTML = `<div class="err">${esc(e.message)}</div>`;
+  }
+}
+
+function chooseType(t){
+  state.type = t; state.day = null; state.slot = null;
+  $('picked').innerHTML = pickedHtml(t);
+  $('confirm-bar').hidden = true;
+  show('s-time');
+  loadSlots();
+}
+$('back-type').onclick = () => state.token ? openManage() : show('s-type');
+
+/* ---------- time zone ---------- */
+function fillTz(){
+  const sel = $('tz-select');
+  let zones = [];
+  try { zones = Intl.supportedValuesOf('timeZone'); } catch(e) {}
+  const top = ['America/Edmonton','America/Vancouver','America/Winnipeg','America/Toronto','America/Halifax','America/St_Johns','America/Regina',
+               'America/Los_Angeles','America/Denver','America/Phoenix','America/Chicago','America/New_York','Pacific/Honolulu','America/Anchorage','Europe/London','Australia/Sydney'];
+  const nice = {'America/Edmonton':'Alberta','America/Vancouver':'British Columbia','America/Winnipeg':'Manitoba','America/Toronto':'Ontario / Quebec','America/Halifax':'Atlantic (Halifax)',
+    'America/St_Johns':'Newfoundland','America/Regina':'Saskatchewan','America/Los_Angeles':'US Pacific','America/Denver':'US Mountain','America/Phoenix':'Arizona',
+    'America/Chicago':'US Central','America/New_York':'US Eastern','Pacific/Honolulu':'Hawaii','America/Anchorage':'Alaska','Europe/London':'UK','Australia/Sydney':'Sydney'};
+  const opt = z => `<option value="${z}" ${z === state.tz ? 'selected' : ''}>${nice[z] ? nice[z] + ' — ' : ''}${z.replace(/_/g,' ')}</option>`;
+  sel.innerHTML = `<optgroup label="Common">${top.map(opt).join('')}</optgroup><optgroup label="All time zones">${zones.filter(z => !top.includes(z)).map(opt).join('')}</optgroup>`;
+  if (![...sel.options].some(o => o.value === state.tz)) sel.insertAdjacentHTML('afterbegin', opt(state.tz));
+}
+$('tz-change').onclick = () => { fillTz(); $('tz-select').hidden = false; $('tz-change').hidden = true; $('tz-select').focus(); };
+$('tz-select').onchange = e => { state.tz = e.target.value; state.slot = null; $('confirm-bar').hidden = true; loadSlots(); };
+
+/* ---------- STEP 2 : slots ---------- */
+async function loadSlots(){
+  $('slots-head').textContent = 'Finding open times…';
+  $('slots').innerHTML = '<div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div>';
+  $('cal').innerHTML = '<div class="sk" style="grid-column:1/-1;height:220px"></div>';
+  try {
+    const r = await apiGet({ api:'slots', type:state.type.id, tz:state.tz, token: state.token || '' });
+    state.slots = r.slots; state.tzLabel = r.tzLabel; state.camTzLabel = r.camTzLabel; state.sameTz = r.sameTz;
+    $('tz-label').textContent = r.tzLabel;
+    renderCal();
+  } catch (e) {
+    $('cal').innerHTML = ''; $('slots-head').textContent = '';
+    $('slots').innerHTML = `<div class="err" style="grid-column:1/-1">${esc(e.message)}</div>`;
+  }
+}
+
+function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+
+function renderCal(){
+  const byDay = {};
+  state.slots.forEach(s => (byDay[s.date] = byDay[s.date] || []).push(s));
+  const days = Object.keys(byDay).sort();
+  if (!days.length){
+    $('cal').innerHTML = ''; $('cal-month').textContent = '';
+    $('slots-head').textContent = 'No open times right now';
+    $('slots').innerHTML = `<div class="empty" style="grid-column:1/-1">Everything in the next couple of weeks is booked. Please check back soon, or email <a href="mailto:jamwcam@smokeshadow.net">jamwcam@smokeshadow.net</a>.</div>`;
+    return;
+  }
+  if (!state.day || !byDay[state.day]) state.day = days[0];
+  // grid from Monday of the "today" week (in the chosen time zone) through the last available day
+  const todayStr = new Intl.DateTimeFormat('en-CA',{timeZone:state.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const start = new Date(todayStr + 'T12:00:00'); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  const last = new Date(days[days.length-1] + 'T12:00:00'); last.setDate(last.getDate() + (6 - (last.getDay() + 6) % 7));
+  const months = new Set(); let html = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => `<div class="dow">${d}</div>`).join('');
+  for (let d = new Date(start); d <= last; d.setDate(d.getDate()+1)){
+    const k = ymd(d), av = !!byDay[k];
+    if (av) months.add(d.toLocaleDateString('en-US',{month:'long',year:'numeric'}));
+    html += `<button class="day ${av?'avail':''} ${k===todayStr?'today':''} ${k===state.day?'sel':''}" ${av?'':'disabled tabindex="-1"'} data-k="${k}" aria-label="${d.toDateString()}${av?'':' (unavailable)'}">${d.getDate()}</button>`;
+  }
+  $('cal-month').textContent = [...months].join(' – ');
+  $('cal').innerHTML = html;
+  $('cal').querySelectorAll('.day.avail').forEach(b => b.onclick = () => { state.day = b.dataset.k; state.slot = null; $('confirm-bar').hidden = true; renderCal(); });
+  renderSlots(byDay[state.day] || []);
+}
+function renderSlots(list){
+  if (!list.length) return;
+  $('slots-head').textContent = list[0].dateLabel;
+  $('slots').innerHTML = list.map(s => `<button class="slot ${state.slot && state.slot.start === s.start ? 'sel' : ''}" data-s="${s.start}">${esc(s.time)}</button>`).join('');
+  $('slots').querySelectorAll('.slot').forEach(b => b.onclick = () => {
+    state.slot = list.find(s => String(s.start) === b.dataset.s);
+    $('slots').querySelectorAll('.slot').forEach(x => x.classList.toggle('sel', x === b));
+    $('sel-when').textContent = state.slot.dateLabel + ' at ' + state.slot.time;
+    $('sel-cam').textContent = state.sameTz ? state.tzLabel : `${state.tzLabel} · That's ${state.slot.camTime} for Cameron (${state.camTzLabel})`;
+    $('to-details').textContent = state.token && state.manage ? 'Move my appointment here →' : 'Continue →';
+    $('confirm-bar').hidden = false;
+    $('confirm-bar').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  });
+}
+$('to-details').onclick = () => {
+  if (state.token && state.manage) return doReschedule();
+  $('picked2').innerHTML = pickedHtml(state.type) + `<div style="margin-left:auto;text-align:right"><b style="font-family:Inter;font-size:15px">${esc(state.slot.dateLabel)}</b><div class="meta">${esc(state.slot.time)} · ${esc(state.tzLabel)}</div></div>`;
+  show('s-details'); setTimeout(() => $('name').focus(), 300);
+};
+$('back-time').onclick = () => show('s-time');
+
+/* ---------- STEP 3 : details ---------- */
+$('forChild').onchange = e => {
+  const on = e.target.checked;
+  $('student-wrap').hidden = !on;
+  $('name-label').textContent = on ? 'Your name (parent / guardian)' : 'Your name';
+  $('yp-label').textContent = on ? 'Your child\'s years playing piano' : 'Years playing piano';
+  $('yl-label').textContent = on ? 'Your child\'s years of formal lessons' : 'Years of formal piano lessons';
+};
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const err = m => { $('form-err').textContent = m; $('form-err').hidden = false; };
+  $('form-err').hidden = true;
+  if ($('forChild').checked && !v('studentName')) return err('Please enter your child\'s name.');
+  if (!v('name')) return err('Please enter your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return err('Please enter a valid email address.');
+  if (v('phone').replace(/\D/g,'').length < 7) return err('Please enter a phone number.');
+  if (!v('yearsPlaying') || !v('yearsLessons')) return err('Please answer the two piano experience questions.');
+  if (!$('agree').checked) return err('Please tick the box to agree to the booking policy.');
+  const btn = $('submit'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await apiPost({ action:'book', type:state.type.id, start:state.slot.start, tz:state.tz,
+      name:v('name'), email:v('email'), phone:v('phone'), forChild:$('forChild').checked, studentName:v('studentName'),
+      yearsPlaying:v('yearsPlaying'), yearsLessons:v('yearsLessons'), notes:v('notes'), agree:true, website:$('website').value });
+    const confirmed = r.status === 'Confirmed';
+    $('done-title').textContent = confirmed ? 'You\'re booked!' : 'Request sent!';
+    $('done-sub').innerHTML = confirmed
+      ? `A confirmation with the connection details is on its way to <b>${esc(v('email'))}</b>.`
+      : `Cameron will confirm by email at <b>${esc(v('email'))}</b>, usually within a day. (Peek in your spam folder if you don't see it.)`;
+    $('done-summary').innerHTML = `<div><span>Appointment</span><b>${esc(state.type.name)}</b></div>
+      <div><span>When</span><b>${esc(state.slot.dateLabel)}<br>${esc(state.slot.time)} ${esc(state.tzLabel)}</b></div>
+      ${$('forChild').checked ? `<div><span>Student</span><b>${esc(v('studentName'))}</b></div>` : ''}
+      <div><span>Status</span><b><span class="status ${confirmed?'Confirmed':'Pending'}">${confirmed ? 'Confirmed' : 'Waiting for confirmation'}</span></b></div>`;
+    show('s-done');
+  } catch (ex) {
+    err(ex.message);
+    if (/taken|no longer available/i.test(ex.message)) { state.slot = null; setTimeout(() => { show('s-time'); loadSlots(); }, 1800); }
+  } finally { btn.disabled = false; btn.textContent = label; }
+};
+
+/* ---------- MANAGE (links from emails) ---------- */
+async function openManage(){
+  show('s-manage');
+  const box = $('manage-box');
+  try {
+    const { booking:b } = await apiGet({ api:'booking', token:state.token, tz:state.tz });
+    state.manage = b;
+    let html = `<h2>Your appointment</h2><div class="summary">
+      <div><span>Appointment</span><b>${esc(b.type)}</b></div>
+      <div><span>When</span><b>${esc(b.when)}<br><small style="font-weight:400;color:var(--muted)">${esc(b.tzLabel)}</small></b></div>
+      <div><span>Status</span><b><span class="status ${esc(b.status)}">${b.status === 'Pending' ? 'Waiting for confirmation' : esc(b.status)}</span></b></div></div>`;
+    if (b.canChange) {
+      html += `<div class="actions" id="m-actions"><button class="btn" id="m-res">↻ Reschedule</button><button class="btn danger" id="m-can">✕ Cancel appointment</button></div>
+        <div id="m-cancel" hidden style="max-width:460px;margin:18px auto 0;text-align:left">
+          <label class="f">Want to tell Cameron why? <small>Optional</small><textarea id="m-reason" maxlength="500"></textarea></label>
+          <div class="actions" style="justify-content:flex-start;margin-top:12px"><button class="btn danger" id="m-can-yes">Yes, cancel it</button><button class="btn ghost" id="m-can-no">Keep my appointment</button></div>
+        </div><div class="err" id="m-err" hidden style="max-width:460px;margin:14px auto 0"></div>`;
+    } else if (b.tooLate) {
+      html += `<p class="sub">It's within ${b.cutoffHours} hours of your appointment, so changes can't be made online. Please reply to your confirmation email or write to <a href="mailto:${esc(b.replyTo)}">${esc(b.replyTo)}</a>.</p>`;
+    } else {
+      html += `<div class="actions"><a class="btn" href="./">Book a new time</a></div>`;
+    }
+    box.innerHTML = html;
+    if (b.canChange){
+      $('m-res').onclick = startReschedule;
+      $('m-can').onclick = () => { $('m-cancel').hidden = false; $('m-actions').hidden = true; $('m-reason').focus(); };
+      $('m-can-no').onclick = () => { $('m-cancel').hidden = true; $('m-actions').hidden = false; };
+      $('m-can-yes').onclick = doCancel;
+      const what = params.get('do');
+      if (what === 'reschedule') startReschedule();
+      if (what === 'cancel') $('m-can').click();
+    }
+  } catch (e) {
+    box.innerHTML = `<h2>Hmm…</h2><div class="err" style="max-width:460px;margin:0 auto">${esc(e.message)}</div><div class="actions" style="margin-top:16px"><a class="btn ghost" href="./">Go to booking page</a></div>`;
+  }
+}
+async function startReschedule(){
+  const b = state.manage;
+  let t = (state.info && state.info.types.find(x => x.id === b.typeId));
+  if (!t) { const info = await apiGet({ api:'types', type:b.typeId }); state.info = state.info || info; t = info.types.find(x => x.id === b.typeId) || { id:b.typeId, name:b.type, minutes:'', connection:'video' }; }
+  chooseType(t);
+  $('steps').hidden = true;
+}
+async function doReschedule(){
+  const btn = $('to-details'); btn.disabled = true; btn.textContent = 'Moving…';
+  try {
+    await apiPost({ action:'reschedule', token:state.token, start:state.slot.start, tz:state.tz });
+    $('done-title').textContent = 'All set — your time is updated!';
+    $('done-sub').innerHTML = 'We\'ve emailed you the new details.';
+    $('done-summary').innerHTML = `<div><span>Appointment</span><b>${esc(state.type.name)}</b></div><div><span>New time</span><b>${esc(state.slot.dateLabel)}<br>${esc(state.slot.time)} ${esc(state.tzLabel)}</b></div>`;
+    show('s-done');
+  } catch (e) { alertInline(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Move my appointment here →'; }
+}
+function alertInline(msg){
+  $('sel-cam').innerHTML = `<span style="color:var(--bad);font-weight:600">${esc(msg)}</span>`;
+}
+async function doCancel(){
+  const btn = $('m-can-yes'); btn.disabled = true; btn.textContent = 'Cancelling…';
+  try {
+    await apiPost({ action:'cancel', token:state.token, reason:$('m-reason').value });
+    $('manage-box').innerHTML = `<div class="tick" style="background:#f1f1f1;color:#555">✕</div><h2>Your appointment is cancelled</h2>
+      <p class="sub">We've emailed you a confirmation. Hope to see you another time!</p><div class="actions"><a class="btn" href="./">Book a new time</a></div>`;
+  } catch (e) { $('m-err').textContent = e.message; $('m-err').hidden = false; btn.disabled = false; btn.textContent = 'Yes, cancel it'; }
+}
+
+/* =================================================================
+   PREVIEW MODE (only used until API_URL is filled in)
+   ================================================================= */
+const DEMO_TYPES = [
+  { id:'intro-call', name:'Free Intro Call', minutes:15, description:'A relaxed chat about where you are with piano and where you want to go. No pressure, no prep needed.', image:'img/intro-call.jpg', price:'', connection:'video' },
+  { id:'lesson-25', name:'Piano Lesson · Half Hour', minutes:25, description:'A focused one-on-one lesson. Great for steady weekly progress and younger students.', image:'img/lesson-25.jpg', price:'', connection:'video' },
+  { id:'lesson-55', name:'Piano Lesson · Full Hour', minutes:55, description:'A deep-dive session: chords, songs you love, and time to really play.', image:'img/lesson-55.jpg', price:'', connection:'video' },
+  { id:'custom', name:'Custom Session', minutes:55, description:'A session set up just for you. Cameron will have shared this link with you directly.', image:'img/custom.jpg', price:'', connection:'video', private:true }
+];
+function demoGet(q){
+  return new Promise(res => setTimeout(() => {
+    if (q.api === 'types') return res({ ok:true, autoConfirm:false, cutoffHours:24,
+      policy:'BOOKING POLICY\n• Your booking is a request until Cameron confirms it by email (usually within a day).\n• Times are shown in your own time zone. Please double-check the date and time before you book.\n• Need to change plans? Use the Reschedule or Cancel button in your email up to 24 hours before your appointment. After that, please reply to your confirmation email and we\'ll sort it out together.\n• If you\'re more than 10 minutes late, the session may need to be shortened or rescheduled. Missed sessions without notice may count as used if they were prepaid.\n• Parents and guardians booking for a child confirm they are the child\'s parent or legal guardian, and that an adult will be nearby at the start of each online session.\n• Your information is used only to schedule and run your lessons. It is never sold or shared.',
+      types: DEMO_TYPES.filter(t => !t.private || t.id === q.type) });
+    if (q.api === 'slots') {
+      const out = [], now = Date.now(), camOff = -6 * 60; // Alberta Time, UTC-6
+      const f = (ms, o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone:q.tz }, o)).format(new Date(ms));
+      const fc = (ms, o) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone:'Etc/GMT+6' }, o)).format(new Date(ms));
+      const base = new Date(); base.setUTCHours(0,0,0,0);
+      for (let d = 0; d <= 14; d++) for (let m = 10*60; m + 25 <= 18*60; m += 30) {
+        const ms = base.getTime() + d*86400000 + (m - camOff) * 60000;
+        const dow = new Date(ms + camOff*60000).getUTCDay();
+        if (dow === 0 || dow === 6 || ms < now + 6*3600000 || ((m * 7 + d * 13) % 5 === 0)) continue;
+        out.push({ start:ms, date:new Intl.DateTimeFormat('en-CA',{timeZone:q.tz}).format(new Date(ms)),
+          dateLabel:f(ms,{weekday:'long',month:'long',day:'numeric'}), time:f(ms,{hour:'numeric',minute:'2-digit'}),
+          camTime:fc(ms,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) });
+      }
+      const tzName = q.tz === 'America/Edmonton' ? 'Alberta Time' : (new Intl.DateTimeFormat('en-US',{timeZone:q.tz,timeZoneName:'long'}).formatToParts(new Date()).find(p => p.type === 'timeZoneName') || {}).value || q.tz;
+      const off = tz => { const p = new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(p => p.type==='timeZoneName'); return p ? p.value : ''; };
+      return res({ ok:true, tz:q.tz, tzLabel:tzName, camTzLabel:'Alberta Time', sameTz: q.tz === 'America/Edmonton' || off(q.tz) === 'GMT-6', slots:out });
+    }
+    if (q.api === 'booking') return res({ ok:true, booking:{ id:'JWC-DEMO', status:'Confirmed', typeId:'lesson-25', type:'Piano Lesson · Half Hour', name:'Demo Student', when:'Tuesday, December 8 at 4:00 PM', tzLabel:'Alberta Time', canChange:true, tooLate:false, cutoffHours:24, replyTo:'jamwcam@smokeshadow.net' } });
+  }, 450));
+}
+function demoPost(b){ return new Promise(res => setTimeout(() => res({ ok:true, status:'Pending', id:'JWC-DEMO' }), 700)); }
+
+/* ---------- start ---------- */
+if (state.token) { loadTypes(); openManage(); } else { loadTypes(); }
+</script>
+</body>
+</html>
