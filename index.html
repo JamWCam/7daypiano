@@ -316,6 +316,21 @@
     *{transition:none!important;scroll-behavior:auto!important}
   }
   :focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:6px}
+
+  /* ---------- booking pop-up ---------- */
+  .chat-link{display:inline-block;margin-top:14px;font-size:.95rem;color:#5b37c4;background:none;border:0;cursor:pointer;
+    font-family:var(--sans);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+  .final .chat-link{color:var(--blue)}
+  .chat-link:hover{color:#7a55d6}
+  .book-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+    background:rgba(5,5,8,.72);backdrop-filter:blur(3px);padding:24px}
+  .book-modal.open{display:flex}
+  .book-box{position:relative;width:min(760px,100%);height:min(860px,92vh);background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+  .book-box iframe{width:100%;height:100%;border:0;display:block}
+  .book-close{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+    background:#141417;color:#fff;font-size:1.3rem;line-height:1;display:grid;place-items:center}
+  @media(max-width:640px){.book-modal{padding:0}.book-box{width:100%;height:100%;border-radius:0}}
 </style>
 </head>
 <body>
@@ -451,6 +466,7 @@
       Reserve my spot
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
+    <a class="chat-link" href="/appointments/?type=intro-call" data-open-book>Questions first? Book a free 15-min chat</a>
   </article>
 </section>
 
@@ -463,6 +479,7 @@
     Reserve my spot
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
+  <br><a class="chat-link" href="/appointments/?type=intro-call" data-open-book>Questions first? Book a free 15-min chat</a>
   <p class="partner-line">Tighter budget? Ask about the <a href="mailto:jamwcam@smokeshadow.net?subject=Partner%20option%20%E2%80%94%20group%20coaching&body=Hi%20Cam%2C%20I'd%20like%20to%20ask%20about%20the%20partner%20option%20for%20the%20group.%20Here's%20where%20I'm%20at%3A%0A%0A">partner option</a> (join with a friend).</p>
 </section>
 
@@ -575,6 +592,28 @@
     window.__jwcOnReadyQueue.forEach(function(fn){ fn(); });
     window.__jwcOnReadyQueue = [];
   };
+})();
+</script>
+
+
+<!-- ===================== BOOKING POP-UP (free 15-min intro call) ===================== -->
+<div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Book a free 15-minute chat">
+  <div class="book-box">
+    <button class="book-close" type="button" aria-label="Close" data-close-book>&times;</button>
+    <iframe id="bookFrame" title="Book a free 15-minute chat" loading="lazy"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('bookModal'), frame=document.getElementById('bookFrame'), last=null;
+  var SRC='/appointments/?type=intro-call';
+  function open(e){ if(e) e.preventDefault(); last=document.activeElement;
+    if(!frame.getAttribute('src')) frame.setAttribute('src',SRC);
+    modal.classList.add('open'); document.body.style.overflow='hidden'; modal.querySelector('.book-close').focus(); }
+  function close(){ modal.classList.remove('open'); document.body.style.overflow=''; if(last) last.focus(); }
+  document.querySelectorAll('[data-open-book]').forEach(function(b){ b.addEventListener('click',open); });
+  modal.addEventListener('click',function(e){ if(e.target===modal || e.target.hasAttribute('data-close-book')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && modal.classList.contains('open')) close(); });
 })();
 </script>
 
